@@ -105,7 +105,7 @@ export default function HeroCarousel() {
     <section
       id="home"
       aria-label="Healthy You Consult introduction"
-      className="relative min-h-[720px] overflow-hidden bg-[#680105] text-white sm:min-h-[760px] lg:min-h-[780px]"
+      className="relative min-h-[100svh] overflow-hidden bg-[#680105] text-white"
       style={{ touchAction: "pan-y" }}
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}
@@ -271,7 +271,7 @@ export default function HeroCarousel() {
       )}
 
       {/* Hero content */}
-      <div className="relative z-10 mx-auto flex min-h-[570px] max-w-7xl items-center px-5 pb-24 pt-16 sm:px-8 sm:pb-28 lg:min-h-[590px] lg:px-12">
+      <div className="relative z-10 mx-auto flex min-h-[450px] max-w-7xl items-center px-5 pb-20 pt-10 sm:min-h-[500px] sm:px-8 sm:pb-24 sm:pt-12 lg:min-h-[520px] lg:px-12">
         <div className="max-w-3xl">
           <p className="mb-5 inline-block rounded-full border border-[#FCEFDE]/50 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#FCEFDE] sm:text-sm">
             {current.category}
@@ -301,7 +301,7 @@ export default function HeroCarousel() {
       </div>
 
       {/* Carousel controls */}
-      <div className="absolute bottom-28 right-5 z-10 flex items-center gap-3 sm:right-8 lg:right-12">
+      <div className="absolute bottom-[170px] right-5 z-10 flex items-center gap-3 sm:bottom-28 sm:right-8 lg:right-12">
         <button
           type="button"
           onClick={previousSlide}
@@ -321,18 +321,18 @@ export default function HeroCarousel() {
         </button>
 
         <button
-          type="button"
-          onClick={() => setIsPlaying((previous) => !previous)}
-          aria-label={isPlaying ? "Pause slideshow" : "Play slideshow"}
-          aria-pressed={!isPlaying}
-          className="rounded-full border border-white/60 px-4 py-2 text-sm font-medium text-white transition hover:bg-white hover:text-[#680105]"
-        >
-          {isPlaying ? "Pause" : "Play"}
-        </button>
+  type="button"
+  onClick={() => setIsPlaying((previous) => !previous)}
+  aria-label={isPlaying ? "Pause slideshow" : "Play slideshow"}
+  aria-pressed={!isPlaying}
+  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/60 text-sm text-white transition hover:bg-white hover:text-[#680105]"
+>
+  {isPlaying ? "Ⅱ" : "▶"}
+</button>
       </div>
 
       {/* Slide indicators */}
-      <div className="absolute bottom-16 left-5 z-10 flex items-center gap-3 sm:left-8 lg:left-12">
+      <div className="absolute bottom-[170px] left-5 z-10 flex items-center gap-3 sm:bottom-16 sm:left-8 lg:left-12">
         {slides.map((slide, index) => (
           <button
             key={slide.category}
@@ -340,11 +340,11 @@ export default function HeroCarousel() {
             onClick={() => goToSlide(index)}
             aria-label={`Go to slide ${index + 1}`}
             aria-current={activeSlide === index ? "true" : undefined}
-            className={`h-2.5 rounded-full transition-all ${
-              activeSlide === index
-                ? "w-9 bg-[#FCEFDE]"
-                : "w-2.5 bg-white/60 hover:bg-white"
-            }`}
+            className={`h-2 rounded-full transition-all ${
+  activeSlide === index
+    ? "w-6 bg-[#FCEFDE]"
+    : "w-2 bg-white/60 hover:bg-white"
+}`}
           />
         ))}
       </div>
