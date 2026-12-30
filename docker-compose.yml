@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:17
+    container_name: hyc-database
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: hyc_admin
+      POSTGRES_PASSWORD: hyc_local_password
+      POSTGRES_DB: hyc_database
+    ports:
+      - "5432:5432"
+    volumes:
+      - hyc_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  hyc_postgres_data:
