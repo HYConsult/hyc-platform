@@ -168,7 +168,7 @@ try {
       return NextResponse.json(
         {
           success: false,
-          message: "We could not complete registration with those details. Please check your information or contact HYC.",
+          message: "Email already exists",
         },
         { status: 409 }
       );
